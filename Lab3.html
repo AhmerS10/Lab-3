@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Button</title>
+  </head>
+
+  <body>
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: 50px;">
+      <h1>Lab 4</h1>
+      <h2>HCI Interactive Button</h2>
+
+      <button id="interactiveButton"
+        style="padding: 10px 20px; font-size: 16px; border-color: blue; cursor: pointer;">
+        Process Data (Click Me!)
+      </button>
+
+      <div id="statusbox"
+        style="margin-top: 20px; font-size: 18px; border: 2px solid green; padding: 10px; color: #333;">
+        status will be shown here
+      </div>
+    </div>
+
+    <script>
+      let count = 0;
+      const maxClicks = 3;
+
+      const button = document.getElementById("interactiveButton");
+      const statusBox = document.getElementById("statusbox");
+
+      // Simulate hover using JS
+      button.addEventListener("mouseover", () => {
+        if (!button.disabled) {
+          button.style.backgroundColor = "#ffca28";
+        }
+      });
+
+      button.addEventListener("mouseout", () => {
+        button.style.backgroundColor = "";
+      });
+
+      button.addEventListener("click", function () {
+        button.disabled = true;
+
+        // simulate disabled style
+        button.style.backgroundColor = "#ccc";
+        button.style.cursor = "not-allowed";
+
+        statusBox.style.display = "block";
+        statusBox.style.color = "#333";
+        statusBox.style.borderColor = "green";
+        statusBox.innerHTML = "⏳ Processing...";
+
+        setTimeout(() => {
+          count++;
+
+          if (count <= maxClicks) {
+            statusBox.innerHTML = "✔ Processed " + count + " times";
+          }
+
+          if (count === maxClicks) {
+            statusBox.style.color = "red";
+            statusBox.style.borderColor = "red";
+            statusBox.innerHTML = "⚠ Limit reached (3 clicks max)";
+          }
+
+          if (count < maxClicks) {
+            button.disabled = false;
+            button.style.backgroundColor = "";
+            button.style.cursor = "pointer";
+          }
+
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
